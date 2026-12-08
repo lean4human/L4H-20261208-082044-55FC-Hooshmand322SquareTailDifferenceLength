@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-082044-55FC-Hooshmand322SquareTailDifferenceLength",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each nonnegative integer $n_0$, set $A_{n_0}=\\{n^2:n\\in\\mathbb{Z},\\ n\\ge n_0\\}$. For $S\\subseteq\\mathbb{Z}$ define\n$$\n\\operatorname{Dif}^0(S)=S,\\qquad\n\\operatorname{Dif}^{k+1}(S)=\\{a-b:a,b\\in\\operatorname{Dif}^k(S)\\}.\n$$\nThe infinite difference set is $\\operatorname{Dif}^{\\infty}(S)=\\bigcup_{k\\ge 1}\\operatorname{Dif}^k(S)$. The infinite difference length is the least nonnegative $k$ for which $\\operatorname{Dif}^k(S)=\\operatorname{Dif}^{k+1}(S)$. If no such $k$ exists, the length is $\\infty$.\n\nDetermine all iterated differences and the infinite difference length of $A_{n_0}$. The zeroth iterate is $A_{n_0}$. Show that the first iterate is given by\n$$\n\\operatorname{Dif}^1(A_{n_0})=\n\\{0\\}\\cup\n\\{z\\in\\mathbb{Z}: z\\equiv 1\\pmod 2,\\ |z|\\ge 2n_0+1\\}\\cup\n\\{z\\in\\mathbb{Z}: z\\equiv 0\\pmod 4,\\ |z|\\ge 4(n_0+1)\\}.\n$$\nShow that for every $k\\ge 2$, $\\operatorname{Dif}^k(A_{n_0})=\\mathbb{Z}$, that $\\operatorname{Dif}^{\\infty}(A_{n_0})=\\mathbb{Z}$, and that the infinite difference length is $2$.",
+          "title": "Hooshmand’s Problem 3.22 on iterated differences and infinite difference length of square tails",
+          "value": "This calculation determines how removing an arbitrary finite prefix of the squares changes the first difference set and when iteration fills the integers."
+        },
+        "zh": {
+          "statement": "对每个非负整数 $n_0$，令 $A_{n_0}=\\{n^2:n\\in\\mathbb{Z},\\ n\\ge n_0\\}$。对 $S\\subseteq\\mathbb{Z}$ 定义\n$$\n\\operatorname{Dif}^0(S)=S,\\qquad\n\\operatorname{Dif}^{k+1}(S)=\\{a-b:a,b\\in\\operatorname{Dif}^k(S)\\}.\n$$\n无穷差分集为 $\\operatorname{Dif}^{\\infty}(S)=\\bigcup_{k\\ge 1}\\operatorname{Dif}^k(S)$。无穷差分长度是最小的非负整数 $k$，使得 $\\operatorname{Dif}^k(S)=\\operatorname{Dif}^{k+1}(S)$。若不存在这样的 $k$，长度为 $\\infty$。\n\n求 $A_{n_0}$ 的各次迭代差分及无穷差分长度。第零次迭代是 $A_{n_0}$。证明第一次迭代满足\n$$\n\\operatorname{Dif}^1(A_{n_0})=\n\\{0\\}\\cup\n\\{z\\in\\mathbb{Z}: z\\equiv 1\\pmod 2,\\ |z|\\ge 2n_0+1\\}\\cup\n\\{z\\in\\mathbb{Z}: z\\equiv 0\\pmod 4,\\ |z|\\ge 4(n_0+1)\\}.\n$$\n证明每个 $k\\ge 2$ 均满足 $\\operatorname{Dif}^k(A_{n_0})=\\mathbb{Z}$，并证明 $\\operatorname{Dif}^{\\infty}(A_{n_0})=\\mathbb{Z}$，无穷差分长度为 $2$。",
+          "title": "Hooshmand 问题 3.22：平方数尾集的迭代差分与无穷差分长度",
+          "value": "这一计算刻画删去平方数的任意有限初段后，第一差分集如何变化，以及差分迭代何时覆盖全体整数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mohammad Hadi Hooshmand"
+        ],
+        "locator": "arXiv:2604.08724v1, Section 3.1, p. 23, Problem 3.22, iterated differences and infinite difference length of the square tails.",
+        "path": "README.md",
+        "prior_credit": "Hooshmand posed the calculation in Problem 3.22. His Lemma 3.21, equation (17), gives the complement of the first iterate for every starting point. Example 1.1 and Lemma 3.23(a) give the second iterate and length for the tail starting at zero.",
+        "revision": "2afca239b90acce4e7a71e21f67cd6748fdbffb5",
+        "sha256": "b3f174b074556eed25576d9c06853d2e30b7c64d71269946edbbf27ff5deeb51"
+      },
+      "state": "preparing",
+      "target_digest": "a3defe1095aee417e26909c8c68e605f86cecd22d70eedf1033a36ed13c73c05"
+    }
+  }
 }
