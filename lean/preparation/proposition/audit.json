@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The endpoint n₀ is allowed. The tail at zero includes zero.",
+      "clause": "square-tail",
+      "conclusion": "squareTail contains exactly the squares of the roots in the requested tail.",
+      "definitions": "A square is taken from the integer roots in the inclusive tail starting at n₀.",
+      "dependencies": "Uses integer powers, order and the natural-to-integer coercion in Mathlib.",
+      "hypotheses": "The natural parameter cast to ℤ ranges over exactly the nonnegative integers. The ambient group is additive ℤ.",
+      "nonvacuity": "The root n₀ gives a member for every start.",
+      "quantifiers": "The target ranges over all n₀ : ℕ. Membership is existential over integer roots.",
+      "scope_and_credit": "Hooshmand introduces Aₙ₀ in Lemma 3.21 and quantifies over its starting point in Problem 3.22.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first successor takes differences from the original tail. Equal witnesses give zero.",
+      "clause": "recursion",
+      "conclusion": "The successor stage is exactly the pairwise difference set of the preceding stage.",
+      "definitions": "Swapping the two witnesses makes a − b agree as a set with b − a, the paper’s additive left difference.",
+      "dependencies": "Uses integer subtraction and primitive recursion on ℕ.",
+      "hypotheses": "Both witnesses are members of the preceding set in ℤ.",
+      "nonvacuity": "Each tail is nonempty, and each successor of a nonempty set contains zero.",
+      "quantifiers": "The recursion uses every natural stage with two existential witnesses from the same stage.",
+      "scope_and_credit": "The left difference and its iteration are defined in Section 1, pp. 1–2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At start zero the zeroth iterate contains zero. At positive starts its least member is n₀².",
+      "clause": "zeroth-iterate",
+      "conclusion": "The zeroth iterate is exactly the original tail.",
+      "definitions": "Dif⁰ is the recursion’s base stage, equal to the argument set.",
+      "dependencies": "This equality is definitional in the recursive Lean function.",
+      "hypotheses": "The input is the specified square tail in ℤ.",
+      "nonvacuity": "The zeroth iterate contains n₀² in all cases.",
+      "quantifiers": "The equality holds for every starting point n₀.",
+      "scope_and_credit": "Section 1, p. 2, explicitly defines Dif⁰(A) as A.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero the cutoff admits every odd integer and every nonzero multiple of four. At other starts equality at each cutoff is allowed and the signs are symmetric.",
+      "clause": "first-iterate",
+      "conclusion": "The complement is exactly 4ℤ+2 and the signed excluded odd and nonzero multiple-of-four terms in equation (17).",
+      "definitions": "The three parts are zero, odd integers at the stated absolute-value cutoff, and multiples of four at their cutoff.",
+      "dependencies": "Uses integer remainder with positive modulus, absolute value and extensional set equality.",
+      "hypotheses": "The differences use two squares with integer roots at least the same nonnegative start.",
+      "nonvacuity": "Equal roots realize zero. The pairs of roots n₀,n₀+1 and n₀,n₀+2 realize the positive cutoffs.",
+      "quantifiers": "The set equality covers every start and every integer, with membership in both directions.",
+      "scope_and_credit": "Lemma 3.21, equation (17), gives this first-stage result in complementary form for all starts.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The claim includes k = 2 and n₀ = 0. The first iterate omits 2.",
+      "clause": "all-later-iterates",
+      "conclusion": "The second and all later iterates equal ℤ.",
+      "definitions": "Set.univ here is the set of all integers.",
+      "dependencies": "Uses the first-stage formula, subtraction witnesses and the fixed point Dif(ℤ) = ℤ.",
+      "hypotheses": "The start is arbitrary and the stage bound is inclusive.",
+      "nonvacuity": "A sufficiently large positive odd integer and any given positive even shift of it both lie in the first iterate. For an odd shift one can start with a sufficiently large positive multiple of four. Choosing the starting integer larger than the magnitude of a negative shift gives the same argument for negative shifts.",
+      "quantifiers": "For every start and each natural k at least two, every integer is in the kth iterate.",
+      "scope_and_credit": "Example 1.1 and Lemma 3.23(a) give the square case at start zero. This clause gives the all-start scope posed in Problem 3.22.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lean index zero in the union represents stage one. Lean index one represents stage two.",
+      "clause": "infinite-union",
+      "conclusion": "The positive-stage union is ℤ.",
+      "definitions": "Dif∞ is the union of stages one and higher in Section 1.",
+      "dependencies": "Uses Set.iUnion and the second-stage equality.",
+      "hypotheses": "The union uses the same tail at every stage.",
+      "nonvacuity": "The second stage alone already contains every integer.",
+      "quantifiers": "The shifted natural index covers all and only positive stages, for every start.",
+      "scope_and_credit": "Section 1 defines the positive-stage union and Example 1.1 computes it at start zero.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The negative odd cutoff −(2n₀+1) distinguishes stages zero and one. The integer 2 distinguishes stages one and two.",
+      "clause": "least-stabilization",
+      "conclusion": "The infinite difference length is exactly two for every start.",
+      "definitions": "IsLeast expresses existence of equality at the claimed stage together with minimality among nonnegative indexes.",
+      "dependencies": "Uses the parity and cutoff formula, nonnegativity of squares and the later-stage equalities.",
+      "hypotheses": "The successive sets come from the same square tail.",
+      "nonvacuity": "Stages two and three both equal ℤ, providing equality at the claimed index.",
+      "quantifiers": "For every n₀, stage two belongs to the consecutive-equality index set and is at most every member.",
+      "scope_and_credit": "Section 1 defines the least consecutive-equality index. Hooshmand gives its value for n₀ = 0, and the present target extends the calculation to every n₀ as requested in Problem 3.22.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e668260ccb4944ce5810e9560f16a98f72fa5a922f448428b01e946db0213738",
+  "repository": "lean4human/L4H-20261208-082044-55FC-Hooshmand322SquareTailDifferenceLength",
+  "reviewer_operation": "site-review--tXmoF207MZTKFx5pe05XfsxHOJgFAru5hxpLOaUAsU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen English manuscript, the published Chinese input and the pinned Target.lean agree with the iterated-differences and infinite-difference-length calculation posed in Problem 3.22. Equation (17) of Lemma 3.21 already establishes the first iterate via its complement for every start. Example 1.1 and Lemma 3.23(a) give the full calculation at start zero. The proposition explicitly gives every stage and the least index of consecutive equality for arbitrary start. The right-subindices question in the same numbered problem is a separate calculation of cardinal extrema of maximal direct complements. Problem 3.24(i) treats varying exponents on the entire nonnegative sequence, with only its exponent-two case sharing start zero here. Parts (ii) and (iii) concern powers of a fixed base.",
+  "source_digest": "b3f174b074556eed25576d9c06853d2e30b7c64d71269946edbbf27ff5deeb51",
+  "target_id": "proposition"
+}
