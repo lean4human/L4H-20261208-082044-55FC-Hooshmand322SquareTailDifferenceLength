@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each nonnegative integer $n_0$, set $A_{n_0}=\\{n^2:n\\in\\mathbb{Z},\\ n\\ge n_0\\}$.",
+      "id": "square-tail",
+      "lean_fragment": "∃ n : ℤ, (n₀ : ℤ) ≤ n ∧ z = n ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\operatorname{Dif}^{k+1}(S)=\\{a-b:a,b\\in\\operatorname{Dif}^k(S)\\}.",
+      "id": "recursion",
+      "lean_fragment": "| k + 1 => integerDifference (iteratedDifference A k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The zeroth iterate is $A_{n_0}$.",
+      "id": "zeroth-iterate",
+      "lean_fragment": "iteratedDifference (squareTail n₀) 0 = squareTail n₀",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\operatorname{Dif}^1(A_{n_0})=\n\\{0\\}\\cup\n\\{z\\in\\mathbb{Z}: z\\equiv 1\\pmod 2,\\ |z|\\ge 2n_0+1\\}\\cup\n\\{z\\in\\mathbb{Z}: z\\equiv 0\\pmod 4,\\ |z|\\ge 4(n_0+1)\\}.",
+      "id": "first-iterate",
+      "lean_fragment": "iteratedDifference (squareTail n₀) 1 =\n      {z | z = 0 ∨\n        (z % 2 = 1 ∧ 2 * (n₀ : ℤ) + 1 ≤ |z|) ∨\n        (z % 4 = 0 ∧ 4 * ((n₀ : ℤ) + 1) ≤ |z|)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that for every $k\\ge 2$, $\\operatorname{Dif}^k(A_{n_0})=\\mathbb{Z}$",
+      "id": "all-later-iterates",
+      "lean_fragment": "∀ k : ℕ, 2 ≤ k → iteratedDifference (squareTail n₀) k = Set.univ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "that $\\operatorname{Dif}^{\\infty}(A_{n_0})=\\mathbb{Z}$",
+      "id": "infinite-union",
+      "lean_fragment": "(⋃ k : ℕ, iteratedDifference (squareTail n₀) (k + 1)) = Set.univ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "that the infinite difference length is $2$.",
+      "id": "least-stabilization",
+      "lean_fragment": "IsLeast {k : ℕ | iteratedDifference (squareTail n₀) k =\n      iteratedDifference (squareTail n₀) (k + 1)} 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2afca239b90acce4e7a71e21f67cd6748fdbffb5",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition records the exact first-stage residue and cutoff formula, the later stages and their union, and the first stabilization at two for every nonnegative start.",
+      "credit": "Mohammad Hadi Hooshmand posed Problem 3.22 in arXiv:2604.08724v1. His Lemma 3.21 gives the complement of the first difference for all starts. Example 1.1 and Lemma 3.23(a) give the later iterates and length for start zero.",
+      "motivation": "Hooshmand asks how deleting an arbitrary finite initial segment of the square numbers affects their difference sets and the stage at which differences stabilize.",
+      "statement": "For each nonnegative integer $n_0$, set $A_{n_0}=\\{n^2:n\\in\\mathbb{Z},\\ n\\ge n_0\\}$. For $S\\subseteq\\mathbb{Z}$ define\n$$\n\\operatorname{Dif}^0(S)=S,\\qquad\n\\operatorname{Dif}^{k+1}(S)=\\{a-b:a,b\\in\\operatorname{Dif}^k(S)\\}.\n$$\nThe infinite difference set is $\\operatorname{Dif}^{\\infty}(S)=\\bigcup_{k\\ge 1}\\operatorname{Dif}^k(S)$. The infinite difference length is the least nonnegative $k$ for which $\\operatorname{Dif}^k(S)=\\operatorname{Dif}^{k+1}(S)$. If no such $k$ exists, the length is $\\infty$.\n\nDetermine all iterated differences and the infinite difference length of $A_{n_0}$. The zeroth iterate is $A_{n_0}$. Show that the first iterate is given by\n$$\n\\operatorname{Dif}^1(A_{n_0})=\n\\{0\\}\\cup\n\\{z\\in\\mathbb{Z}: z\\equiv 1\\pmod 2,\\ |z|\\ge 2n_0+1\\}\\cup\n\\{z\\in\\mathbb{Z}: z\\equiv 0\\pmod 4,\\ |z|\\ge 4(n_0+1)\\}.\n$$\nShow that for every $k\\ge 2$, $\\operatorname{Dif}^k(A_{n_0})=\\mathbb{Z}$, that $\\operatorname{Dif}^{\\infty}(A_{n_0})=\\mathbb{Z}$, and that the infinite difference length is $2$.",
+      "title": "Hooshmand’s Problem 3.22 on iterated differences and infinite difference length of square tails"
+    },
+    "zh": {
+      "contribution": "Lean 命题刻画任意非负起点的第一差分、后续各次差分及其并集，并断言最小稳定指标恰为二。",
+      "credit": "Mohammad Hadi Hooshmand 在 arXiv:2604.08724v1 提出第 3.22 题。引理 3.21 给出任意起点的第一差分补集，例 1.1 和引理 3.23(a) 给出起点为零时的后续差分与长度。",
+      "motivation": "Hooshmand 问删去平方数的任意有限初段后，各次差分如何变化，以及差分何时首次稳定。",
+      "statement": "对每个非负整数 $n_0$，令 $A_{n_0}=\\{n^2:n\\in\\mathbb{Z},\\ n\\ge n_0\\}$。对 $S\\subseteq\\mathbb{Z}$ 定义\n$$\n\\operatorname{Dif}^0(S)=S,\\qquad\n\\operatorname{Dif}^{k+1}(S)=\\{a-b:a,b\\in\\operatorname{Dif}^k(S)\\}.\n$$\n无穷差分集为 $\\operatorname{Dif}^{\\infty}(S)=\\bigcup_{k\\ge 1}\\operatorname{Dif}^k(S)$。无穷差分长度是最小的非负整数 $k$，使得 $\\operatorname{Dif}^k(S)=\\operatorname{Dif}^{k+1}(S)$。若不存在这样的 $k$，长度为 $\\infty$。\n\n求 $A_{n_0}$ 的各次迭代差分及无穷差分长度。第零次迭代是 $A_{n_0}$。证明第一次迭代满足\n$$\n\\operatorname{Dif}^1(A_{n_0})=\n\\{0\\}\\cup\n\\{z\\in\\mathbb{Z}: z\\equiv 1\\pmod 2,\\ |z|\\ge 2n_0+1\\}\\cup\n\\{z\\in\\mathbb{Z}: z\\equiv 0\\pmod 4,\\ |z|\\ge 4(n_0+1)\\}.\n$$\n证明每个 $k\\ge 2$ 均满足 $\\operatorname{Dif}^k(A_{n_0})=\\mathbb{Z}$，并证明 $\\operatorname{Dif}^{\\infty}(A_{n_0})=\\mathbb{Z}$，无穷差分长度为 $2$。",
+      "title": "Hooshmand 问题 3.22：平方数尾集的迭代差分与无穷差分长度"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-082044-55FC-Hooshmand322SquareTailDifferenceLength",
+  "review_scope": {
+    "boundary_cases": "Start zero, stage zero, zero difference, both signs, both exact absolute-value cutoffs and the first candidate stabilization indices zero and one are included.",
+    "correspondence": {
+      "conclusion": "Stage zero is the tail. The residue and magnitude formula gives stage one. All stages from two and their positive union are ℤ, with exact stabilization at two.",
+      "correspondence": "The natural parameter n₀ casts to the required integer cutoff. Swapping witnesses identifies a − b with the paper’s b − a. The recursion, positive-index union and IsLeast express the paper’s definitions.",
+      "definitions": "Section 1 defines additive left differences, a zeroth stage, the positive-index union, and the least nonnegative index of consecutive equality. Lemma 3.21 defines the square tail.",
+      "hypotheses": "The start is any nonnegative integer. All roots, differences and set members are integers.",
+      "reviewer": "site-review--tXmoF207MZTKFx5pe05XfsxHOJgFAru5hxpLOaUAsU",
+      "scope": "This proposition covers the iterated-differences and infinite-difference-length part of Problem 3.22. The same numbered problem separately asks for the square tails’ subindices.",
+      "source_statement": "arXiv:2604.08724v1, §3.1, printed and PDF p. 23, Problem 3.22, the iterated-differences and infinite-difference-length clause."
+    },
+    "dependencies": "Section 1, Example 1.1, Lemma 3.21 equation (17), and Lemma 3.23(a). The Lean file imports Mathlib for integers and sets.",
+    "domains": "Natural starting points and iteration indices. Integer roots, integer differences and sets of integers.",
+    "nonvacuity": "Each tail contains n₀². Equal roots give zero and the cutoffs come from explicit pairs. Stage two gives equality with stage three, while earlier candidates have explicit distinguishing integers.",
+    "preparer": "site-publication-2afca239b90acce4e7a71e21f67cd6748fdbffb5",
+    "reviewer": "site-review--tXmoF207MZTKFx5pe05XfsxHOJgFAru5hxpLOaUAsU",
+    "source_sha256": "b3f174b074556eed25576d9c06853d2e30b7c64d71269946edbbf27ff5deeb51",
+    "target_digest": "a3defe1095aee417e26909c8c68e605f86cecd22d70eedf1033a36ed13c73c05"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mohammad Hadi Hooshmand"
+    ],
+    "locator": "arXiv:2604.08724v1, Section 3.1, p. 23, Problem 3.22, iterated differences and infinite difference length of the square tails.",
+    "path": "README.md",
+    "prior_credit": "Hooshmand posed the calculation in Problem 3.22. His Lemma 3.21, equation (17), gives the complement of the first iterate for every starting point. Example 1.1 and Lemma 3.23(a) give the second iterate and length for the tail starting at zero.",
+    "revision": "2afca239b90acce4e7a71e21f67cd6748fdbffb5",
+    "sha256": "b3f174b074556eed25576d9c06853d2e30b7c64d71269946edbbf27ff5deeb51"
+  },
+  "source_digest": "b3f174b074556eed25576d9c06853d2e30b7c64d71269946edbbf27ff5deeb51",
+  "sources": {
+    "README.md": {
+      "sha256": "b3f174b074556eed25576d9c06853d2e30b7c64d71269946edbbf27ff5deeb51"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef squareTail (n₀ : ℕ) : Set ℤ :=\n  {z | ∃ n : ℤ, (n₀ : ℤ) ≤ n ∧ z = n ^ 2}\n\ndef integerDifference (A : Set ℤ) : Set ℤ :=\n  {z | ∃ a ∈ A, ∃ b ∈ A, a - b = z}\n\ndef iteratedDifference (A : Set ℤ) : ℕ → Set ℤ\n  | 0 => A\n  | k + 1 => integerDifference (iteratedDifference A k)\n\ndef wishpool_target_prop : Prop :=\n  ∀ n₀ : ℕ,\n    iteratedDifference (squareTail n₀) 0 = squareTail n₀ ∧\n    iteratedDifference (squareTail n₀) 1 =\n      {z | z = 0 ∨\n        (z % 2 = 1 ∧ 2 * (n₀ : ℤ) + 1 ≤ |z|) ∨\n        (z % 4 = 0 ∧ 4 * ((n₀ : ℤ) + 1) ≤ |z|)} ∧\n    (∀ k : ℕ, 2 ≤ k → iteratedDifference (squareTail n₀) k = Set.univ) ∧\n    (⋃ k : ℕ, iteratedDifference (squareTail n₀) (k + 1)) = Set.univ ∧\n    IsLeast {k : ℕ | iteratedDifference (squareTail n₀) k =\n      iteratedDifference (squareTail n₀) (k + 1)} 2\n",
+    "state": "preparing",
+    "target_digest": "a3defe1095aee417e26909c8c68e605f86cecd22d70eedf1033a36ed13c73c05"
+  },
+  "target_id": "proposition"
+}

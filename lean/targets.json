@@ -24,6 +24,30 @@
           "value": "这一计算刻画删去平方数的任意有限初段后，第一差分集如何变化，以及差分迭代何时覆盖全体整数。"
         }
       },
+      "review": {
+        "boundary_cases": "Start zero, stage zero, zero difference, both signs, both exact absolute-value cutoffs and the first candidate stabilization indices zero and one are included.",
+        "correspondence": {
+          "conclusion": "Stage zero is the tail. The residue and magnitude formula gives stage one. All stages from two and their positive union are ℤ, with exact stabilization at two.",
+          "correspondence": "The natural parameter n₀ casts to the required integer cutoff. Swapping witnesses identifies a − b with the paper’s b − a. The recursion, positive-index union and IsLeast express the paper’s definitions.",
+          "definitions": "Section 1 defines additive left differences, a zeroth stage, the positive-index union, and the least nonnegative index of consecutive equality. Lemma 3.21 defines the square tail.",
+          "hypotheses": "The start is any nonnegative integer. All roots, differences and set members are integers.",
+          "reviewer": "site-review--tXmoF207MZTKFx5pe05XfsxHOJgFAru5hxpLOaUAsU",
+          "scope": "This proposition covers the iterated-differences and infinite-difference-length part of Problem 3.22. The same numbered problem separately asks for the square tails’ subindices.",
+          "source_statement": "arXiv:2604.08724v1, §3.1, printed and PDF p. 23, Problem 3.22, the iterated-differences and infinite-difference-length clause."
+        },
+        "dependencies": "Section 1, Example 1.1, Lemma 3.21 equation (17), and Lemma 3.23(a). The Lean file imports Mathlib for integers and sets.",
+        "domains": "Natural starting points and iteration indices. Integer roots, integer differences and sets of integers.",
+        "evidence": {
+          "audit_sha256": "63e11c0d25433c77bf215c1df458c77b0f692d37b89c48dfddcce2486a04325c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e668260ccb4944ce5810e9560f16a98f72fa5a922f448428b01e946db0213738"
+        },
+        "nonvacuity": "Each tail contains n₀². Equal roots give zero and the cutoffs come from explicit pairs. Stage two gives equality with stage three, while earlier candidates have explicit distinguishing integers.",
+        "preparer": "site-publication-2afca239b90acce4e7a71e21f67cd6748fdbffb5",
+        "reviewer": "site-review--tXmoF207MZTKFx5pe05XfsxHOJgFAru5hxpLOaUAsU",
+        "source_sha256": "b3f174b074556eed25576d9c06853d2e30b7c64d71269946edbbf27ff5deeb51",
+        "target_digest": "a3defe1095aee417e26909c8c68e605f86cecd22d70eedf1033a36ed13c73c05"
+      },
       "source": {
         "authors": [
           "Mohammad Hadi Hooshmand"
@@ -34,7 +58,7 @@
         "revision": "2afca239b90acce4e7a71e21f67cd6748fdbffb5",
         "sha256": "b3f174b074556eed25576d9c06853d2e30b7c64d71269946edbbf27ff5deeb51"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a3defe1095aee417e26909c8c68e605f86cecd22d70eedf1033a36ed13c73c05"
     }
   }
